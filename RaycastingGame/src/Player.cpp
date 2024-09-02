@@ -4,7 +4,7 @@
 #include <algorithm>
 
 #include "Global.h"
-
+#include "Utils.h"
 
 Player::Player(const float& x, const float& y)
 	: pos_x(x), pos_y(y){}
@@ -16,11 +16,13 @@ void Player::rotate_x(const float& amount)
 	m_dir_angle = (float)fmod(360 + fmod(m_dir_angle, 360), 360);
 
 	// TODO: make fov actually be a fov in degrees
-	direction_x = cos(degToRad(m_dir_angle)); 
-	direction_y = sin(degToRad(m_dir_angle));
+	direction_x = cos(Utils::degToRad(m_dir_angle));
+	direction_y = sin(Utils::degToRad(m_dir_angle));
 
-	plane_x = (direction_x * cos(degToRad(90)) - direction_y * sin(degToRad(90))) * tan(degToRad(m_fov / 2));
-	plane_y = (direction_x * sin(degToRad(90)) + direction_y * cos(degToRad(90))) * tan(degToRad(m_fov / 2));
+	const int plane_angle = 90;
+	
+	plane_x = (direction_x * cos(Utils::degToRad(plane_angle)) - direction_y * sin(Utils::degToRad(plane_angle))) * tan(Utils::degToRad(m_fov / 2));
+	plane_y = (direction_x * sin(Utils::degToRad(plane_angle)) + direction_y * cos(Utils::degToRad(plane_angle))) * tan(Utils::degToRad(m_fov / 2));
 
 	plane_length = sqrt(pow(plane_x, 2) + pow(plane_y, 2));
 }
@@ -35,8 +37,8 @@ void Player::rotate_y(const float& amount)
 
 void Player::move(const float& angle_offset, const double& delta)
 {
-	double move_x = cos(degToRad(m_dir_angle + angle_offset)) * m_move_speed * delta;
-	double move_y = sin(degToRad(m_dir_angle + angle_offset)) * m_move_speed * delta;
+	double move_x = cos(Utils::degToRad(m_dir_angle + angle_offset)) * m_move_speed * delta;
+	double move_y = sin(Utils::degToRad(m_dir_angle + angle_offset)) * m_move_speed * delta;
 
 	if (canMove(pos_x + move_x, pos_y))
 		pos_x += (float)move_x;

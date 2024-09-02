@@ -1,25 +1,24 @@
 #pragma once
 
 #include <iostream>
-#include <vector>
-
-#include "Block.h"
 
 #ifndef LOG
 #define LOG(x) std::cout<< "Logging: " << x << "\n";
 #endif
 
-double degToRad(const double& deg);
-double radToDeg(const double& rad);
+#include <vector>
 
-SDL_Texture* loadTexture(const std::string& filePath, SDL_Renderer* renderer);
-
-void normalize(double& x_value, double& y_value);
+#include "Block.h"
 
 extern std::vector<std::vector<int>> game_map;
 
 extern const int WINDOW_WIDTH;
 extern const int WINDOW_HEIGHT;
+
+extern const std::string resource_path;
+extern const std::string font_path;
+extern std::string floor_path;
+extern std::string map_path;
 
 const enum WallSide
 {
@@ -31,6 +30,6 @@ const enum WallSide
 
 extern std::vector<Block> block_ids;
 
-extern SDL_Texture* floor_texture;
+extern const SDL_Color BACKGROUND_COLOR;
 
-extern std::string resource_path;
+extern SDL_Texture* floor_texture;

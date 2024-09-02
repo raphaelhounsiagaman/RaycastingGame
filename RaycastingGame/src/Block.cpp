@@ -17,3 +17,4 @@ Block::Block(const SDL_Color& n_north_color, const SDL_Color& n_east_color, cons
 	:north_color(n_north_color), east_color(n_east_color), south_color(n_south_color), west_color(n_west_color), texture(n_texture), transparent(n_transparent)
 {
 }
+

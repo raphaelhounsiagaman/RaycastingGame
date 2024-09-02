@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 
-#include "Global.h"
+//#include "Global.h"
 
 class Player
 {
@@ -17,8 +17,8 @@ public:
 
 public:
 
-	float pos_x = 0.f;
-	float pos_y = 0.f;
+	float pos_x = 1.5f;
+	float pos_y = 1.5f;
 
 	double direction_x = 0.f;
 	double direction_y = 1.f;
@@ -30,12 +30,10 @@ public:
 
 	float pitch = 0;
 	
-	float render_distance = 8.f;
+	float render_distance = 10.f;
 
 	float move_speed = 0;
 
-	
-	
 private:
 
 	bool canMove(const double& next_x, const double& next_y);

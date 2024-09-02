@@ -18,10 +18,7 @@ public:
 
 	int texture_width = 0;      // Width of the texture
 	int texture_height = 0;     // Height of the texture
-	float wall_x = 0;           // X coordinate on the wall where the ray hits
-	int tex_x = 0;
-
+	
 	bool transparent = false;
-
 };
 

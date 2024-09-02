@@ -326,10 +326,10 @@ typedef enum
  */
 typedef struct SDL_Color
 {
-    float r;
-    float g;
-    float b;
-    int a;
+    Uint8 r;
+    Uint8 g;
+    Uint8 b;
+    Uint8 a;
 } SDL_Color;
 #define SDL_Colour SDL_Color
 
