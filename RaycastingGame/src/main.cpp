@@ -27,14 +27,14 @@ SDL_Window* window = nullptr;
 SDL_Renderer* renderer = nullptr;
 
 bool game_running = true;
-bool fullscreen = false;
+bool fullscreen = true;
 bool calc_changed = false;
 
 Player player{1.5, 1.5};
 
 std::vector<double> deltas = {};
 
-
+SDL_Texture* screenTexture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, WINDOW_WIDTH, WINDOW_HEIGHT);
 
 int main(int argc, char* args[])
 {
@@ -101,14 +101,14 @@ void initializeGame()
 	
 	block_ids.reserve(15);
 
-	block_ids.emplace_back(SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 });
-	block_ids.emplace_back(SDL_Color{ 255, 000, 000, 255 }, SDL_Color{ 000, 255, 000, 255 }, SDL_Color{ 000, 000, 255, 255 }, SDL_Color{ 255, 255, 000, 255 }, Utils::loadTexture(resource_path + "Wall.png", renderer), false); // ID 1
-	block_ids.emplace_back(SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, Utils::loadTexture(resource_path + "Wall2.png", renderer)); // ID 2
-	block_ids.emplace_back(SDL_Color{ 255, 000, 000, 255 }, SDL_Color{ 000, 255, 000, 255 }, SDL_Color{ 000, 000, 255, 255 }, SDL_Color{ 255, 255, 000, 255 }, Utils::loadTexture(resource_path + "testimg.png", renderer), true); // ID 3
-	block_ids.emplace_back(SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }); // ID 4
-	block_ids.emplace_back(SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }); // ID 5
-	block_ids.emplace_back(SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }); // ID 6
-	block_ids.emplace_back(SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }, SDL_Color{ 255, 255, 255, 255 }); // ID 7
+	block_ids.emplace_back();
+	block_ids.emplace_back(Utils::loadTexture(resource_path + "Wall2.png", renderer)); // ID 1
+	block_ids.emplace_back(Utils::loadTexture(resource_path + "Wall.png", renderer)); // ID 2
+	block_ids.emplace_back(Utils::loadTexture(resource_path + "testimg.png", renderer)); // ID 3
+	block_ids.emplace_back(); // ID 4
+	block_ids.emplace_back(); // ID 5
+	block_ids.emplace_back(); // ID 6
+	block_ids.emplace_back(); // ID 7
 
 	for (Block& block : block_ids)
 	{
@@ -179,16 +179,21 @@ void update(const double& delta)
 
 void render(const double& delta)
 {
-	SDL_SetRenderDrawColor(renderer, BACKGROUND_COLOR.r, BACKGROUND_COLOR.g, BACKGROUND_COLOR.g, BACKGROUND_COLOR.a);
+
+
+	SDL_SetRenderDrawColor(renderer, BACKGROUND_COLOR.r, BACKGROUND_COLOR.g, BACKGROUND_COLOR.b, BACKGROUND_COLOR.a);
 	SDL_RenderClear(renderer);
 
 
 	// TODO: add floor texture
-	for (int screen_y = 0; screen_y < WINDOW_HEIGHT; screen_y++)
-	{
+	//for (int screen_y = 0; screen_y < WINDOW_HEIGHT; screen_y++)
+	//{
 		
 
-	}
+	//}
+
+
+	
 
 
 	for (int screen_x = 0; screen_x < WINDOW_WIDTH; screen_x++)
@@ -202,14 +207,54 @@ void render(const double& delta)
 		stripe.render(renderer);
 
 	}
+	
+	/*
 
-	
+	void* pixels;
+	int pitch;
+	SDL_LockTexture(screenTexture, NULL, &pixels, &pitch);
+	Uint32* pixelBuffer = (Uint32*)pixels;
 
-	
-	
-	
+	int texWidth, texHeight;
+	SDL_QueryTexture(wallTexture, NULL, NULL, &texWidth, &texHeight);
+
+	// Raycasting loop to calculate each vertical stripe
+	for (int x = 0; x < screenWidth; ++x)
+	{
+		// Calculate the height of the stripe based on your raycasting logic
+		int height = calculateHeightForStripe(x);  // Example function
+		int drawStart = (screenHeight - height) / 2;
+		int drawEnd = drawStart + height;
+
+		// Calculate the x-coordinate on the wall texture
+		double wallX = calculateWallX(x);  // Function to calculate the exact X position on the wall (between 0 and 1)
+		int texX = int(wallX * double(texWidth));
+		if (texX < 0) texX = 0;
+		if (texX >= texWidth) texX = texWidth - 1;
+
+		// Draw the texture slice vertically
+		for (int y = drawStart; y < drawEnd; ++y)
+		{
+			int d = y * 256 - screenHeight * 128 + height * 128;  // Mapping screen y-coordinate to texture y-coordinate
+			int texY = ((d * texHeight) / height) / 256;
+
+			Uint32* wallPixels;
+			int wallPitch;
+			SDL_LockTexture(wallTexture, NULL, (void**)&wallPixels, &wallPitch);
+			Uint32 color = wallPixels[texY * (wallPitch / 4) + texX];  // Get the pixel from the wall texture
+			SDL_UnlockTexture(wallTexture);
+
+			pixelBuffer[y * screenWidth + x] = color;  // Write the pixel to the screen texture
+		}
+
+	}
+
+
+	*/
+	// FPS Rendering
+
 	deltas.push_back(delta);
-	if (deltas.size() > 500) deltas.erase(deltas.begin());
+	if (deltas.size() > 10) deltas.erase(deltas.begin());
 
 	double delta_average = 0;
 
@@ -223,8 +268,16 @@ void render(const double& delta)
 	Utils::render_text(std::to_string(1 / delta_average), { 255, 255, 255, 255 }, renderer, 10, 10, 40);
 
 	Utils::render_text(std::to_string(deltas.size()), { 255, 255, 255, 255 }, renderer, 10, 100, 40);
-	
-	
+
+	// FPS Rendering
+
+
+
+
+
+
+
+
 
 	SDL_RenderPresent(renderer);
 }

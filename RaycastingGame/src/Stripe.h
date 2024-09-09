@@ -6,8 +6,6 @@
 #include "SDL.h"
 
 
-
-
 class Stripe
 {
 private:
@@ -19,6 +17,7 @@ public:
 	void calculateDDA();
 	void calculateHeight();
 	void calculateColor();
+
 	void render(SDL_Renderer* renderer);
 
 private:
@@ -68,4 +67,6 @@ private:
 	float wall_x = 0;           // X coordinate on the wall where the ray hits
 	int tex_x = 0;
 };
+
+
 

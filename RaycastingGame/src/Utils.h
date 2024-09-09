@@ -12,6 +12,11 @@ namespace Utils
 	double degToRad(const double& deg);
 	double radToDeg(const double& rad);
 
+	double lerp(const double& p_from, const double& p_to, const double& p_weight);
+	double inverse_lerp(const double& p_from, const double& p_to, const double& p_value);
+
+	double remap(const double& p_value, const double& p_istart, const double& p_istop, const double& p_ostart, const double& p_ostop);
+
 	SDL_Texture* loadTexture(const std::string& filePath, SDL_Renderer* renderer);
 
 	void normalize(double& x_value, double& y_value);

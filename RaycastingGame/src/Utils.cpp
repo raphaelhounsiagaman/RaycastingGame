@@ -23,6 +23,21 @@ namespace Utils
 		return rad * 180.0 / M_PI;
 	}
 
+	double lerp(const double& p_from, const double& p_to, const double& p_weight)
+	{ 
+		return p_from + (p_to - p_from) * p_weight; 
+	}
+
+	double inverse_lerp(const double& p_from, const double& p_to, const double& p_value) 
+	{
+		return (p_value - p_from) / (p_to - p_from);
+	}
+
+	double remap(const double&  p_value, const double&  p_istart, const double& p_istop, const double& p_ostart, const double& p_ostop) 
+	{
+		return lerp(p_ostart, p_ostop, inverse_lerp(p_istart, p_istop, p_value));
+	}
+
 	SDL_Texture* loadTexture(const std::string& filePath, SDL_Renderer* renderer)
 	{
 		// Load image as SDL_Surface
@@ -155,5 +170,7 @@ namespace Utils
 		SDL_RenderCopy(renderer, textTexture, NULL, &destination_rect);
 		SDL_DestroyTexture(textTexture);
 	}
+
+
 }
 

@@ -1,0 +1,68 @@
+
+
+
+
+TODO:
+
+1. machen dass der spieler nicht in die wand kann
+
+2. Maus fixen weil 
+
+3. Boden machen
+
+4. Decke machen
+
+5. performance probleme fixen
+
+6. mby ganzes drawing system überarbeiten
+
+7. Code schöner machen
+
+
+
+Sollten jemals Probleme mit Blendmode auftreten, versuchen Sie, Blendmode nach jedem Stripe auf „None“ zu setzen
+
+
+
+
+
+Möglichkeit Nr.1: <---------------------------
+Bevor ich mich um das Spiel kümmer, damit es spielbar ist oder man ein Ziel hat, kümmer ich mich um performance (40 fps auf Laptop)
+
+Pros: 
+Wenn das Spiel fertig ist kann es jeder spielen und es sieht schöner im Portfolio aus.
+Code fühlt sich besser an
+
+Cons:
+Es ist extrem aufwendig und bringt mir nicht viel weil auf meinem PC läufts ehh.
+
+//--------------------------------------------------------------------------------------------------------------------------
+
+Möglichkeit Nr.2:
+Mir ist performance egal und ich mach mein Spiel so fertig, damit es auf meinem PC läuft und alles andere ist mir egal.
+
+Pros:
+Ich hab ein "fertiges" Spiel in meinem Portfolio 
+
+Cons:
+Das Spiel ist nicht "gut" programmiert und auf anderen Geräten gibt es performance probleme
+
+
+
+
+
+
+//--------------------------------------------------------------------------------------------------------------------------
+
+Möglichkeit Nr.3:
+Ich fange ein neues Projekt mit OpenGL an mit dem ich mich um performance kümmern kann, und gleichzeitig OpenGL lerne, was mich interesiert!
+
+Pros:
+Ich lerne was mich interesiert. Ich mach ein game/projekt, was von Anfang an besser geschrieben ist
+
+Cons:
+Schon wieder ein angefangenes Projekt ohne Beendung
+
+//--------------------------------------------------------------------------------------------------------------------------
+
+
